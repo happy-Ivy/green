@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>建立交易代碼</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">建立代碼</button>
+    </form>
+
+    {% if created_code %}
+        <hr>
+        <p>新代碼：<strong>{{ created_code }}</strong></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>會員首頁</h1>
+    <p>帳號：{{ user.username }}</p>
+    <p>Green Points：{{ profile.green_points }}</p>
+    <p><a href="{% url 'redeem' %}">輸入交易代碼兌點</a></p>
+
+    <h2>最近點數紀錄</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>時間</th>
+                <th>點數</th>
+                <th>代碼</th>
+                <th>店家</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ log.points }}</td>
+                <td>{{ log.code }}</td>
+                <td>{{ log.merchant.username }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">目前沒有資料</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

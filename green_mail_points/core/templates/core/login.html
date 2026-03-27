@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>登入</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">登入</button>
+    </form>
+
+    <p style="margin-top: 16px;">
+        還沒有帳號？<a href="{% url 'register' %}">立即註冊</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>店家首頁</h1>
+    <p>帳號：{{ user.username }}</p>
+    <p><a href="{% url 'create_tx_code' %}">建立交易代碼（輸入點數）</a></p>
+
+    <h2>最近建立的代碼</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>建立時間</th>
+                <th>代碼</th>
+                <th>點數</th>
+                <th>已使用</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for code in codes %}
+            <tr>
+                <td>{{ code.created_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ code.code }}</td>
+                <td>{{ code.points }}</td>
+                <td>{% if code.is_used %}是{% else %}否{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">目前沒有資料</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
