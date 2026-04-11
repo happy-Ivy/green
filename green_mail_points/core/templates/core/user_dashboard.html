@@ -1,0 +1,101 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="dashboard-wrap">
+    <div class="dashboard-header">
+        <div>
+            <h1>會員中心</h1>
+            <p class="subtext">歡迎回來，{{ request.user.username }}</p>
+        </div>
+        <div class="quick-actions">
+            <a href="{% url 'redeem_code' %}" class="btn btn-primary">輸入兌換碼</a>
+            <a href="{% url 'edit_profile' %}" class="btn btn-outline">修改個人資訊</a>
+            <a href="{% url 'reward_list' %}" class="btn btn-outline">兌換獎勵</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-title">目前點數</div>
+            <div class="stat-value">{{ profile.green_points }}</div>
+            <div class="stat-note">可用於兌換獎勵</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">累計減少垃圾</div>
+            <div class="stat-value">{{ reduced_waste_count }}</div>
+            <div class="stat-note">1 點對應 1 個垃圾</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">已兌換總點數</div>
+            <div class="stat-value">{{ total_redeemed_points }}</div>
+            <div class="stat-note">來自已使用的兌換碼</div>
+        </div>
+    </div>
+
+    <div class="card profile-card">
+        <h2>個人資訊</h2>
+        <div class="profile-grid">
+            <div><strong>姓名：</strong>{{ request.user.last_name }}{{ request.user.first_name }}</div>
+            <div><strong>Email：</strong>{{ request.user.email }}</div>
+            <div><strong>電話：</strong>{{ profile.phone|default:"未填寫" }}</div>
+            <div><strong>地址：</strong>{{ profile.address|default:"未填寫" }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>最近點數兌換紀錄</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>代碼</th>
+                    <th>點數</th>
+                    <th>店家</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for code in recent_codes %}
+                <tr>
+                    <td>{{ code.used_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ code.code }}</td>
+                    <td>{{ code.points }}</td>
+                    <td>{{ code.merchant.username }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">目前尚無兌換紀錄</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>最近獎勵兌換紀錄</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>時間</th>
+                    <th>獎勵名稱</th>
+                    <th>使用點數</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_rewards %}
+                <tr>
+                    <td>{{ item.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ item.reward.name }}</td>
+                    <td>{{ item.points_used }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">目前尚無獎勵兌換紀錄</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

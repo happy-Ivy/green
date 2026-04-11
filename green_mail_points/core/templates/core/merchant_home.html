@@ -2,16 +2,28 @@
 
 {% block content %}
 <div class="card">
-    <h1>店家首頁</h1>
-    <p>帳號：{{ user.username }}</p>
-    <p><a href="{% url 'create_tx_code' %}">建立交易代碼（輸入點數）</a></p>
+    <h1>商家中心</h1>
+    <p>帳號：{% if profile.display_name %}{{ profile.display_name }}{% else %}未設定顯示名稱{% endif %}</p>
+    <p>ID：{{ user.id }}</p>
+    <p>Email：{{ user.email }}</p>
 
-    <h2>最近建立的代碼</h2>
+    <!-- 🔥 新增：總發放點數 -->
+    <p>已發放點數：{{ total_points }}</p>
+
+    <a class="btn" href="{% url 'create_tx_code' %}">
+        建立交易代碼
+    </a>
+</div>
+
+<div class="card">
+    <h2>最近建立</h2>
+
     <table>
         <thead>
             <tr>
-                <th>建立時間</th>
+                <th>時間</th>
                 <th>代碼</th>
+                <th>指定用戶</th>   <!-- 🔥 新增 -->
                 <th>點數</th>
                 <th>已使用</th>
             </tr>
@@ -21,12 +33,25 @@
             <tr>
                 <td>{{ code.created_at|date:"Y-m-d H:i" }}</td>
                 <td>{{ code.code }}</td>
+
+                <!-- 🔥 顯示 user -->
+                <td>
+                    {% if code.customer %}
+                        {{ code.customer.username }} (ID: {{ code.customer.id }})
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
                 <td>{{ code.points }}</td>
-                <td>{% if code.is_used %}是{% else %}否{% endif %}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="4">目前沒有資料</td>
+
+                <td>
+                    {% if code.is_used %}
+                        ✅
+                    {% else %}
+                        ❌
+                    {% endif %}
+                </td>
             </tr>
             {% endfor %}
         </tbody>

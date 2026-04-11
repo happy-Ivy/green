@@ -1,39 +1,41 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Green Points</title>
-    {% load static %}
     <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
 </head>
 <body>
-    <nav class="topbar">
-        <div class="nav-left">
-            <a href="{% url 'home' %}" class="brand">Green Points</a>
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#ffffff; border-bottom:1px solid rgba(0,0,0,0.08);">
+        <div>
+            <a href="{% url 'home' %}" style="font-size:28px; font-weight:800; color:#2e7d32; text-decoration:none;">Green Points</a>
         </div>
 
-        <div class="nav-right">
+        <div style="display:flex; align-items:center; gap:10px; font-size:18px; font-weight:600;">
             {% if user.is_authenticated %}
-                <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'rules' %}">遊戲規則</a>
-                <a href="{% url 'logout' %}">Logout</a>
+                <a href="{% url 'home' %}" style="color:#2e7d32; text-decoration:none;">Home</a>
+                <span style="color:#7a7a7a;">·</span>
+                <a href="{% url 'rules' %}" style="color:#2e7d32; text-decoration:none;">遊戲規則</a>
+                <span style="color:#7a7a7a;">·</span>
+                <a href="{% url 'logout' %}" style="color:#2e7d32; text-decoration:none;">Logout</a>
             {% else %}
-                <a href="{% url 'rules' %}">遊戲規則</a>
-                <a href="{% url 'register' %}">註冊</a>
-                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'login' %}" style="color:#2e7d32; text-decoration:none;">Login</a>
             {% endif %}
         </div>
-    </nav>
+    </div>
 
-    <main class="container">
+    <div class="container">
         {% if messages %}
-            {% for message in messages %}
-                <div class="message">{{ message }}</div>
-            {% endfor %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
         {% endif %}
 
         {% block content %}{% endblock %}
-    </main>
+    </div>
 </body>
 </html>

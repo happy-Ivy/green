@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>點數紀錄</h1>
+    <p style="color:#6b7280;">查看所有點數異動明細</p>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>時間</th>
+                <th>點數變動</th>
+                <th>類型</th>
+                <th>代碼</th>
+                <th>店家</th>
+                <th>說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
+
+                <td class="{% if log.points_delta > 0 %}green{% endif %}">
+                    {% if log.points_delta > 0 %}
+                        +{{ log.points_delta }}
+                    {% else %}
+                        {{ log.points_delta }}
+                    {% endif %}
+                </td>
+
+                <td>{{ log.log_type }}</td>
+
+                <td>
+                    {% if log.code %}
+                        {{ log.code }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if log.merchant %}
+                        {{ log.merchant.username }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if log.note %}
+                        {{ log.note }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">尚無點數紀錄</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="margin-top:20px;">
+        <a href="{% url 'user_home' %}" class="btn btn-outline">返回使用者中心</a>
+    </div>
+</div>
+{% endblock %}

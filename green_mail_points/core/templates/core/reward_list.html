@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="dashboard-wrap">
+    <div class="dashboard-header">
+        <div>
+            <h1>兌換獎勵</h1>
+            <p class="subtext">目前可用點數：{{ profile.green_points }}</p>
+        </div>
+    </div>
+
+    <div class="reward-grid">
+        {% for reward in rewards %}
+        <div class="card reward-card">
+            <h3>{{ reward.name }}</h3>
+            <p>{{ reward.description }}</p>
+            <div class="reward-meta">
+                <span>{{ reward.points_required }} 點</span>
+                <span>庫存：{{ reward.stock }}</span>
+            </div>
+
+            {% if profile.green_points >= reward.points_required and reward.stock > 0 %}
+                <a href="{% url 'redeem_reward' reward.id %}" class="btn btn-primary">立即兌換</a>
+            {% elif reward.stock <= 0 %}
+                <button class="btn btn-disabled" disabled>已兌換完畢</button>
+            {% else %}
+                <button class="btn btn-disabled" disabled>點數不足</button>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="card">
+            目前尚無可兌換獎勵
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

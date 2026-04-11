@@ -1,13 +1,31 @@
 {% extends "core/base.html" %}
 
 {% block content %}
-<div class="card">
-    <h1>會員首頁</h1>
-    <p>帳號：{{ user.username }}</p>
-    <p>Green Points：{{ profile.green_points }}</p>
-    <p><a href="{% url 'redeem' %}">輸入交易代碼兌點</a></p>
 
-    <h2>最近點數紀錄</h2>
+<!-- 🔹 使用者資訊卡 -->
+<div class="card">
+    <h1>使用者中心</h1>
+    <p>帳號：{% if profile.display_name %}{{ profile.display_name }}{% else %}{{ user.username }}{% endif %}</p>
+    <p>ID：{{ user.id }}</p>
+
+    <h2 class="points">Green Points：{{ profile.green_points }}</h2>
+    <p style="color:#2e7d32; font-weight:600;">
+        已減少垃圾：{{ profile.green_points }} 個
+    </p>
+
+    <!-- 🔥 功能按鈕區 -->
+    <div style="margin-top: 20px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="{% url 'redeem' %}">輸入交易代碼</a>
+        <a class="btn" href="{% url 'edit_profile' %}">修改個人資訊</a>
+        <a class="btn" href="{% url 'reward_list' %}">兌換獎勵</a>
+        <a class="btn" href="{% url 'point_history' %}">點數紀錄</a>
+    </div>
+</div>
+
+<!-- 🔹 最近紀錄 -->
+<div class="card">
+    <h2>最近紀錄</h2>
+
     <table>
         <thead>
             <tr>
@@ -21,16 +39,33 @@
             {% for log in logs %}
             <tr>
                 <td>{{ log.created_at|date:"Y-m-d H:i" }}</td>
-                <td>{{ log.points }}</td>
+
+                <td class="green">
+                    {% if log.points_delta > 0 %}
+                        +{{ log.points_delta }}
+                    {% else %}
+                        {{ log.points_delta }}
+                    {% endif %}
+                </td>
+
                 <td>{{ log.code }}</td>
-                <td>{{ log.merchant.username }}</td>
+
+                <td>
+                    {% if log.merchant %}
+                        {{ log.merchant.username }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
             </tr>
+
             {% empty %}
             <tr>
-                <td colspan="4">目前沒有資料</td>
+                <td colspan="4">尚無紀錄</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+
 {% endblock %}
